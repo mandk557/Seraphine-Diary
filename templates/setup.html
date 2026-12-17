@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seraphine Diary - Setup</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="setup-page">
+
+    <h1>Welcome to Seraphine Diary</h1>
+    <p>Let's create your personal diary!</p>
+
+    {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('setup') }}">
+
+        <label for="name">Your name:</label>
+        <input
+            type="text"
+            id="name"
+            name="name"
+            value="{{ form_data.get('name', '') }}"
+            required
+        >
+
+        <label for="age">Your age:</label>
+        <input
+            type="number"
+            id="age"
+            name="age"
+            value="{{ form_data.get('age', '') }}"
+            min="1"
+            max="100"
+            required
+        >
+
+        <label for="fav_color">Favorite color:</label>
+        <input
+            type="text"
+            id="fav_color"
+            name="fav_color"
+            value="{{ form_data.get('fav_color', '') }}"
+            required
+        >
+
+        <label for="fav_food">Favorite food:</label>
+        <input
+            type="text"
+            id="fav_food"
+            name="fav_food"
+            value="{{ form_data.get('fav_food', '') }}"
+            required
+        >
+
+        <label for="hobby">Your hobby:</label>
+        <input
+            type="text"
+            id="hobby"
+            name="hobby"
+            value="{{ form_data.get('hobby', '') }}"
+            required
+        >
+
+        <label for="theme">Choose your diary theme:</label>
+
+        <select id="theme" name="theme" required>
+
+            <option value="">Select a theme</option>
+
+            <option value="parchment"
+                {% if form_data.get('theme') == 'parchment' %}selected{% endif %}>
+                Parchment
+            </option>
+
+            <option value="midnight"
+                {% if form_data.get('theme') == 'midnight' %}selected{% endif %}>
+                Midnight
+            </option>
+
+            <option value="rose"
+                {% if form_data.get('theme') == 'rose' %}selected{% endif %}>
+                Rose
+            </option>
+
+        </select>
+
+        <button type="submit">Create My Diary</button>
+
+    </form>
+
+</body>
+</html>

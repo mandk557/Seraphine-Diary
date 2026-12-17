@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Seraphine Diary</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="diary-book theme-{{ profile['theme'] }}">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="profile-card">
+
+                <h2>{{ profile['name'] }}</h2>
+
+                <p>Age: {{ profile['age'] }}</p>
+
+                <p>Favorite color: {{ profile['fav_color'] }}</p>
+
+                <p>Favorite food: {{ profile['fav_food'] }}</p>
+
+                <p>Hobby: {{ profile['hobby'] }}</p>
+
+            </div>
+
+            <div class="mood-ai-card">
+
+                <h3>Feeling sad?</h3>
+
+                <p>
+                    You don't have to keep everything inside.
+                    Seraphine is here to listen.
+                </p>
+
+                <a href="{{ url_for('mood_ai') }}">
+                    Talk with Seraphine
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN DIARY CONTENT -->
+        <main class="diary-content">
+
+            <header class="diary-header">
+
+                <h1>Seraphine Diary</h1>
+
+                <p>Your thoughts, your memories, your world.</p>
+
+            </header>
+
+
+            <!-- YOUTUBE CORNER -->
+            <section class="youtube-corner">
+
+                <h2>Your Music Corner</h2>
+
+                <input
+                    type="text"
+                    id="youtube-url"
+                    placeholder="Paste YouTube URL or video ID..."
+                >
+
+                <button type="button" id="load-youtube">
+                    Load Video
+                </button>
+
+                <div id="youtube-player">
+
+                    <iframe
+                        id="youtube-frame"
+                        title="YouTube Music Player"
+                        width="100%"
+                        height="250"
+                        src="about:blank"
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+
+                </div>
+
+            </section>
+
+
+            <!-- WRITE NEW THOUGHTS -->
+            <section class="new-entry">
+
+                <h2>Write Your Thoughts</h2>
+
+                <form
+                    method="POST"
+                    action="{{ url_for('add_diary_entry') }}"
+                >
+
+                    <textarea
+                        id="content"
+                        name="content"
+                        placeholder="What's on your mind today?"
+                        required
+                    ></textarea>
+
+                    <label for="mood">How are you feeling?</label>
+
+                    <select name="mood" id="mood" required>
+
+                        <option value="">Choose your mood</option>
+
+                        <option value="Happy">Happy</option>
+                        <option value="Sad">Sad</option>
+                        <option value="Anxious">Anxious</option>
+                        <option value="Calm">Calm</option>
+                        <option value="Angry">Angry</option>
+                        <option value="Lonely">Lonely</option>
+                        <option value="Excited">Excited</option>
+
+                    </select>
+
+                    <button type="submit">
+                        Save My Thoughts
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- PAST DIARY ENTRIES -->
+            <section class="past-entries">
+
+                <h2>Your Previous Thoughts</h2>
+
+                {% for entry in entries %}
+
+                    <article class="entry-card">
+
+                        <p class="entry-timestamp">
+                            {{ entry['timestamp'] }}
+                        </p>
+
+                        <p class="entry-mood">
+                            Mood: {{ entry['mood'] }}
+                        </p>
+
+                        <p class="entry-content">
+                            {{ entry['content'] }}
+                        </p>
+
+                    </article>
+
+                {% else %}
+
+                    <p class="empty-entries">
+                        Your diary is still empty.
+                        Write your first thought above!
+                    </p>
+
+                {% endfor %}
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Seraphine - Your Companion</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="diary-book theme-{{ profile['theme'] }}">
+
+        <header class="diary-header">
+            <h1>Seraphine's Corner</h1>
+
+            <a href="{{ url_for('home') }}">
+                Back to Diary
+            </a>
+        </header>
+
+
+        <main class="mood-container">
+
+            <!-- Personal greeting -->
+            <section class="mood-welcome">
+
+                <h2>Hello, {{ profile['name'] }} ❤️</h2>
+
+                <p>
+                    I'm here with you.
+                    You don't have to pretend everything is okay.
+                </p>
+
+            </section>
+
+
+            <!-- Personal favorites -->
+            <section class="memory-section">
+
+                <h2>A Little About You</h2>
+
+                <div class="memory-card">
+
+                    <p>
+                        <strong>Favorite color:</strong>
+                        {{ profile['fav_color'] }}
+                    </p>
+
+                    <p>
+                        <strong>Favorite food:</strong>
+                        {{ profile['fav_food'] }}
+                    </p>
+
+                    <p>
+                        <strong>Hobby:</strong>
+                        {{ profile['hobby'] }}
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Previous diary entries -->
+            <section class="past-entries">
+
+                <h2>Your Memories</h2>
+
+                {% if entries %}
+
+                    {% for entry in entries %}
+
+                        <article class="memory-entry">
+
+                            <p>
+                                <strong>Date:</strong>
+                                {{ entry['timestamp'] }}
+                            </p>
+
+                            <p>
+                                <strong>Mood:</strong>
+                                {{ entry['mood'] }}
+                            </p>
+
+                            <p>{{ entry['content'] }}</p>
+
+                        </article>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p>
+                        Your diary is still waiting for its first memories.
+                    </p>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- Seraphine chat -->
+            <section class="seraphine-chat">
+
+                <h2>Talk to Seraphine</h2>
+
+                <div id="chat-messages">
+
+                    <div class="seraphine-message">
+                        <strong>Seraphine:</strong>
+
+                        Hey! I'm here for you.
+                        Want to tell me what's on your mind?
+                    </div>
+
+                </div>
+
+                <div class="chat-input-container">
+
+                    <input
+                        type="text"
+                        id="chat-input"
+                        placeholder="Tell Seraphine how you feel..."
+                    >
+
+                    <button type="button" id="send-chat">
+                        Send
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    
+</body>
+</html>
